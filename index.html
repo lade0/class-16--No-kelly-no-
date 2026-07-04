@@ -1,0 +1,199 @@
+// if you bring your cursor to the working fuctions you'll see they're normal functions making the brackets yellow. the ones that don't are local functions. this is why their brackets are purple.
+<html>
+    <head>
+        <title>multiple task to save the world</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+<style>
+
+body{
+
+background:lightyellow;
+
+}
+
+h1,h3{
+
+color:darkorange;
+
+}
+
+.box{
+
+background:white;
+
+color:darkorange;
+
+border:1px solid orange;
+
+}
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            Multiple Tasks to Save the World
+        </h1>
+        <div class="card mb-4">
+<div class="card-body">
+<h3>Task 1: checking data types</h3>
+<button class="btn btn-warning" onclick="checkDataTypes()">Check Data Types</button>
+<div id="typeresult" class="box p-3 mt-3">click my belly for good luck!</div>
+</div>
+        </div>
+<div class="card mb-4"> 
+    <div class="card-body">
+<h3>Task 2: conversion of data types</h3>
+<input type="text" id="MaRkS" class="form-control" placeholder="Enter a value">
+<button class="btn btn-warning mr-2" onclick="convertString()">
+
+Convert to String
+
+</button>
+
+<button class="btn btn-warning" onclick="convertNumber()">
+
+Convert to Number
+
+</button>
+
+<div id="convertResult" class="box p-3 mt-3">
+
+Result will appear here.
+</div>
+</div>
+    </div>
+    <div class="card mb-4">
+
+<div class="card-body">
+
+<h3>3. Search and Replace</h3>
+
+<input type="text" id="sentence" class="form-control mb-2"
+
+placeholder="Enter a sentence">
+
+<input type="text" id="findWord" class="form-control mb-2"
+
+placeholder="Word to search">
+
+<input type="text" id="replaceWord" class="form-control mb-2"
+
+placeholder="Replace with">
+
+<button class="btn btn-warning mr-2" onclick="searchWord()">
+
+Search
+
+</button>
+
+<button class="btn btn-warning" onclick="replaceWord()">
+
+Replace
+
+</button>
+
+<div id="searchResult" class="box p-3 mt-3">
+
+Result will appear here.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Topic 4 -->
+
+<div class="card mb-4">
+
+<div class="card-body">
+
+<h3>4. Error Handling (try...catch)</h3>
+
+<input type="text" id="age" class="form-control mb-2"
+
+placeholder="Enter your age">
+
+<button class="btn btn-warning" onclick="checkAge()">
+
+Submit
+
+</button>
+
+<div id="errorResult" class="box p-3 mt-3">
+
+Result will appear here.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<script>
+    function checkDataTypes() {
+        // Implementation for checking data types
+       var numerous = 11;
+       var phrase="start a family with your barber twin";
+       var isTrue = true;
+       document.getElementById("typeresult").innerHTML = "The data type of numerous is: " + typeof numerous + "<br>" +
+           "The data type of phrase is: " + typeof phrase + "<br>" +
+           "The data type of isTrue is: " + typeof isTrue;
+    }
+
+    function convertString() {
+        var inputValue = document.getElementById("MaRkS").value;
+        document.getElementById("convertResult").innerHTML = "Converted to String: " + String(inputValue);
+        // Implementation for converting to string
+    }
+
+    function convertNumber() {
+        var inputValue = document.getElementById("MaRkS").value;
+        document.getElementById("convertResult").innerHTML = "Converted to Number: " + Number(inputValue);
+        // Implementation for converting to number
+    }
+
+    function searchWord() {
+        var sentence = document.getElementById("sentence").value;
+        var findWord = document.getElementById("findWord").value;
+        var index = sentence.indexOf(findWord);
+        if(index === -1) {
+            document.getElementById("searchResult").innerHTML = "Word not found.";
+        } else {
+        document.getElementById("searchResult").innerHTML = "Word found at index: " + index;
+        // Implementation for searching word
+    }
+
+    function replaceWord() {
+        var sentence = document.getElementById("sentence").value;
+        var findWord = document.getElementById("findWord").value;
+        var replaceWord = document.getElementById("replaceWord").value;
+        var newSentence = sentence.replace(findWord, replaceWord);
+        document.getElementById("searchResult").innerHTML = "New sentence: " + newSentence;
+        // Implementation for replacing word
+    }
+
+    function checkAge() {
+        var age = document.getElementById("age").value;
+        try {
+            if(age === "") {
+                throw "Age cannot be empty.";
+            }
+            if(isNaN(age)) {
+                throw "Age must be a number.";
+            }
+            if(age < 0) {
+                throw "Age cannot be negative.";
+            }
+            document.getElementById("errorResult").innerHTML = "Your age is: " + age;
+        } catch(err) {
+            document.getElementById("errorResult").innerHTML = "Error: " + err;
+        }
+        // Implementation for error handling
+    }}
+</script>
+</body>
+</html>
